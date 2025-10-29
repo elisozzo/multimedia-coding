@@ -1,25 +1,30 @@
 function T = createVectors(audio, L)
-    % Costruisce insiemi di vettori L-dimensionali dal segnale audio.
-
+    % Construct L-dimensional vectors from an audio signal.
+    %
+    % INPUT:
+    %   audio - Audio signal (mono or stereo)
+    %   L     - Vector dimension (number of samples per vector)
+    %
+    % OUTPUT:
+    %   T     - Matrix of L-dimensional vectors 
 
     [numSamples, numChannels] = size(audio);
-    
-    if numChannels == 1
+
+    if numChannels == 1  
 
         if L > numSamples
             error('L is larger than the number of samples in the audio.');
         end
 
-        % # vectors
+        % Number of complete vectors possible
         N = floor(numSamples / L);
-        
-        
-        % Costruzione della matrice di vettori L-dimensionali contenente i
-        % samples di dimensione L ai quali si vorrà poi associare
-        % iterativamente il più vicino y
+
+        % Reshape first N*L samples into N rows, each with L samples
+        % reshape(...) returns an LxN matrix, so transpose to NxL
         T = reshape(audio(1:N*L), L, N)';
-        fprintf('created %d vectors of %d\n dimension', N, L);
-        
+
+        fprintf('Created %d vectors of %d dimensions\n', N, L);
+
     else
         error('The signal is not mono');
     end
